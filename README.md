@@ -14,7 +14,7 @@ Built in 24 hours for [Hack Devengers 2.0](https://unstop.com/hackathons/hack-de
 
 ---
 
-## What it is
+## What it is:
 
 KarmaLedger reads a developer's **public** GitHub activity, scores it with a logistic-regression model, and lets them mint that score as a **soulbound** (non-transferable) ERC-721 badge. The badge can't be bought, sold, or handed off to another wallet — it's reputation that travels with the person who earned it, verifiable by any contract or app that cares to check, without trusting KarmaLedger's own servers to still be online.
 
@@ -32,7 +32,7 @@ GitHub activity  →  feature extraction  →  logistic regression  →  score (
 
 ---
 
-## Deployed Contract
+## Deployed Contract:
 
 - **Network:** Ethereum Sepolia
 - **Contract:** `KarmaToken`
@@ -44,7 +44,7 @@ https://sepolia.etherscan.io/address/0xa300debadba30aa663418d485ab65aab26d3d58b
 
 The contract source code is verified on Etherscan, so the deployed bytecode can be inspected directly and the contract's public functions can be called from the explorer.
 
-## How a score becomes a badge
+## How a score becomes a badge:
 
 1. **Read the public record.** The backend pulls a GitHub user's profile, repos, and recent public events from the GitHub REST API — no OAuth, no private data, no account access.
 2. **Score it.** Five signals are normalized and run through a small logistic-regression model (trained offline, weights checked into the repo as JSON), producing a 0–1000 score and a per-feature contribution breakdown.
@@ -52,7 +52,7 @@ The contract source code is verified on Etherscan, so the deployed bytecode can 
 4. **Mint it.** The connected wallet submits that signature to `KarmaToken.mintOrUpdateKarma`. The contract recovers the signer from the signature, checks it matches `trustedSigner`, checks the exact payload hasn't been used before, and mints a new badge — or updates the existing one, since each wallet holds exactly one.
 5. **It's stuck there.** `KarmaToken` overrides `_update`, `approve`, and `setApprovalForAll` to revert on anything that isn't a mint or a burn, so the badge can never change hands.
 
-### The five scored signals
+### The five scored signals:
 
 | Signal             | What it measures                                                              |
 | ------------------ | ----------------------------------------------------------------------------- |
@@ -62,7 +62,7 @@ The contract source code is verified on Etherscan, so the deployed bytecode can 
 | Community signal   | Followers and stars received, log-scaled so it can't dominate the score alone |
 | Consistency        | Longest streak of consecutive active days in recent activity                  |
 
-### Tiers
+### Tiers:
 
 | Tier     | Score range |
 | -------- | ----------- |
@@ -71,7 +71,7 @@ The contract source code is verified on Etherscan, so the deployed bytecode can 
 | Gold     | 600 – 799   |
 | Platinum | 800 – 1000  |
 
-## Tech stack
+## Tech stack:
 
 | Layer          | Stack                                                                                                                     |
 | -------------- | ------------------------------------------------------------------------------------------------------------------------- |
@@ -81,7 +81,7 @@ The contract source code is verified on Etherscan, so the deployed bytecode can 
 | Frontend       | React 18, Vite, Tailwind CSS, React Router                                                                                |
 | Wallet         | wagmi, viem, RainbowKit                                                                                                   |
 
-## Repository layout
+## Repository layout:
 
 ```
 karma-ledger/
@@ -107,7 +107,7 @@ karma-ledger/
         └── services/          api.js (backend) · web3.js (contract ABI + calls)
 ```
 
-## Getting started
+## Getting started:
 
 ### Prerequisites
 
@@ -225,7 +225,7 @@ python train_model.py
 
 This overwrites `ml/weights.json`. Copy it over `server/services/weights.json` for the backend to pick up the new weights — the two are kept as separate files rather than one shared path so the backend has no runtime dependency on the `ml/` directory.
 
-## API reference
+## API reference:
 
 | Method | Route                  | Body                                        | What it does                                                                                        |
 | ------ | ---------------------- | ------------------------------------------- | --------------------------------------------------------------------------------------------------- |
@@ -253,7 +253,7 @@ Run the test suite:
 forge test -vvv
 ```
 
-## An honest look at the trust model
+## An honest look at the trust model:
 
 This was built in 24 hours, and it's worth being direct about where it's decentralized and where it isn't:
 
@@ -261,6 +261,6 @@ This was built in 24 hours, and it's worth being direct about where it's decentr
 - **The scoring is not.** `SIGNER_PRIVATE_KEY` is a single backend-controlled key. It decides what score gets signed, which means the system currently trusts one server to compute honestly. A production version would want this to be a multisig, a verifiable off-chain computation, or a decentralized oracle network instead of one key.
 - **The signature proves attribution, not correctness.** It proves "KarmaLedger's scoring service said this score, for this user, at this time" — it doesn't independently prove the score is fair. What it removes is the ability to fake or alter that claim after the fact, or attach someone else's score to your wallet.
 
-## Team & hackathon
+## Team & hackathon:
 
 Built by [**Khushi Barnwal**](https://github.com/1khushibarnwal) for **[Hack Devengers 2.0](https://unstop.com/hackathons/hack-devengers-20-devengers-1749441)** — a 24-hour, fully virtual Open Innovation hackathon hosted on Unstop, with no fixed problem statement or restricted tech stack.
