@@ -264,3 +264,5 @@ This was built in 24 hours, and it's worth being direct about where it's decentr
 ## Team & hackathon:
 
 Built by [**Khushi Barnwal**](https://github.com/1khushibarnwal) for **[Hack Devengers 2.0](https://unstop.com/hackathons/hack-devengers-20-devengers-1749441)** — a 24-hour, fully virtual Open Innovation hackathon hosted on Unstop, with no fixed problem statement or restricted tech stack.
+
+Gemini is used.
